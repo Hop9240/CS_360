@@ -1,4 +1,63 @@
-# CS 360 Project Three – Inventory App
+# Android Inventory Manager
+
+**Java · Android Studio · XML · SQLite · RecyclerView**  
+CS 360 coursework project | Howon Pottinger
+
+An Android application for creating an account, signing in, and managing inventory stored on the device. My manufacturing experience shaped the goal: make an item's name, material ID, and quantity easy to find during a busy shift.
+
+## What the application does
+
+- Creates local user accounts and checks credentials before opening inventory.
+- Stores inventory and account records in SQLite through a dedicated database helper.
+- Lists materials with a RecyclerView, adapter, and ViewHolder.
+- Adds, edits, and deletes inventory records using the database row ID.
+- Reuses one form for Add and Edit by passing an optional row ID through an Intent.
+- Reloads saved inventory in `onResume()` after returning from the form.
+- Runs database work on background threads and updates the display with `runOnUiThread()`.
+- Requests SMS permission and attempts a low-stock message when a saved quantity is below 400.
+
+## Start reviewing here
+
+| Area | Implementation | Skills demonstrated |
+|---|---|---|
+| Accounts and login | [MainActivity.java](app/src/main/java/com/example/invnetoryapp/MainActivity.java) | Event listeners, account validation, navigation, background work |
+| Persistent storage | [InventoryDatabase.java](app/src/main/java/com/example/invnetoryapp/InventoryDatabase.java) | SQLiteOpenHelper, SQL, ContentValues, Cursor, CRUD, schema versioning |
+| Inventory list | [InventoryControl.java](app/src/main/java/com/example/invnetoryapp/InventoryControl.java) | RecyclerView, adapter/ViewHolder, selection, lifecycle refresh, permissions |
+| Shared Add/Edit screen | [UpdateAndEdit.java](app/src/main/java/com/example/invnetoryapp/UpdateAndEdit.java) | Intent extras, record identity, database writes, low-stock SMS attempt |
+| Data model | [InventoryService.java](app/src/main/java/com/example/invnetoryapp/InventoryService.java) | Java objects and ArrayList-backed display state |
+| Password storage | [PasswordHelper.java](app/src/main/java/com/example/invnetoryapp/PasswordHelper.java) | Salted PBKDF2 password hashing and hash comparison |
+| User interface | [Layout XML](app/src/main/res/layout) | XML layouts, widgets, constraints and repeated inventory rows |
+
+## Data model
+
+| Table | Fields | Purpose |
+|---|---|---|
+| `inventory` | `_id`, `name`, `materialId`, `quantity` | A database identity separate from the material number shown to the user |
+| `users` | `userName`, `password_hash` | Local accounts with password hashes |
+
+## Try a complete workflow
+
+1. Open the project in Android Studio and run it on a compatible emulator or test device.
+2. Enter a username and password, choose **Create Login**, then sign in.
+3. Add an item with a name, material ID, and numeric quantity such as 500.
+4. Select its row and choose **Edit**. Save a different quantity and confirm the list refreshes.
+5. Delete the item and confirm it is removed from the list.
+6. Separately test SMS permission denial and approval. SMS uses the emulator destination `5556`; it is not configured for a business recipient.
+
+## Build and environment
+
+Clone the repository or use **Code > Download ZIP**, extract it, and open the folder containing `settings.gradle.kts` in Android Studio. Sync Gradle and configure the local Android SDK. The original configuration declares minimum API 34 and compile/target API 37; the tool versions are recorded in [app/build.gradle](app/build.gradle), [libs.versions.toml](gradle/libs.versions.toml), and the [Gradle wrapper](gradle/wrapper/gradle-wrapper.properties).
+
+[CS360ProjectThree.zip](CS360ProjectThree.zip) is a separate cleaned project download. Generated build output, IDE settings, and machine-specific SDK paths are excluded.
+
+## Project scope and testing
+
+This is a local coursework application, separate from my newer independent inventory project. Its completed workflows were manually exercised in the Android emulator during the course. The included automated test files are starter examples, not a comprehensive application test suite. This documentation update did not rerun the Android build.
+
+Future improvements include stronger numeric input validation, clearer selected-row feedback, and configurable alert recipients. Admin/Employee roles and lot-usage reporting are not features of this coursework version.
+
+<details>
+<summary>Course reflection: design, development and lessons learned</summary>
 
 ## App goals and user needs
 
@@ -57,25 +116,4 @@ the right record. The list reloads from SQLite when the user
 returns from the Add/Update form, so the screen reflects
 what was saved.
 
-
-## Browse the implementation
-
-- [MainActivity.java](app/src/main/java/com/example/invnetoryapp/MainActivity.java): account creation and login.
-- [InventoryDatabase.java](app/src/main/java/com/example/invnetoryapp/InventoryDatabase.java): SQLite schema and queries.
-- [InventoryControl.java](app/src/main/java/com/example/invnetoryapp/InventoryControl.java): list, selection, deletion, and SMS permission.
-- [UpdateAndEdit.java](app/src/main/java/com/example/invnetoryapp/UpdateAndEdit.java): Add/Edit form and low-stock SMS attempt.
-- [InventoryService.java](app/src/main/java/com/example/invnetoryapp/InventoryService.java): model and list service.
-- [PasswordHelper.java](app/src/main/java/com/example/invnetoryapp/PasswordHelper.java): password hashing and comparison.
-- [Layout XML](app/src/main/res/layout): screens and inventory rows.
-
-## Open the project
-
-1. Download through **Code > Download ZIP** and extract, or clone the repository.
-2. Open the repository folder in Android Studio; it contains `settings.gradle.kts` and `app`.
-3. Sync the original Gradle configuration and install the SDK requested by `app/build.gradle`. Configure your own local SDK path.
-4. Run on a compatible emulator or test device. The original project declares minimum API 34 and compile/target API 37; build tool versions were preserved.
-5. Create an account, sign in, and try adding, selecting/editing, and deleting inventory.
-
-The SMS destination `5556` is an emulator test value. This is a coursework demonstration.
-
-`CS360ProjectThree.zip` is the corrected, cleaned download. Build folders, IDE settings, and machine-specific `local.properties` are excluded. Java and layout XML were preserved. An Android build has not been revalidated during this organization update.
+</details>
