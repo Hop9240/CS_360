@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">InventoryApp</string>
+    <string name="userName">User Name</string>
+    <string name="passWord">Password</string>
+    <string name="logIn">Login</string>
+    <string name="manageInventory">Manage Inventory</string>
+    <string name="clickManage">Inventory</string>
+    <string name="usageReport">Report Usages</string>
+    <string name="clickReport">Usages</string>
+    <string name="backButton">Back</string>
+    <string name="enterItem">Enter Inventory Item</string>
+    <string name="addItem">Add Item</string>
+    <string name="createLogIn">Create Login</string>
+    <string name="createNewLog">Create Login</string>
+    <string name="logoutButton">Logout</string>
+    <string name="materialName">Name</string>
+    <string name="materialQuantity">0</string>
+    <string name="materialId">0000</string>
+    <string name="theMaterialId">ID</string>
+    <string name="theQuantity">Amount</string>
+    <string name="deleteButton">Delete</string>
+    <string name="actionButton">Action</string>
+    <string name="addButton">Add</string>
+    <string name="updateButton">Edit</string>
+    <string name="enableNote">Enable Mes.</string>
+    <string name="editName">Name</string>
+    <string name="editId">ID</string>
+    <string name="editAmount">Amount</string>
+    <string name="updateScreen">Add/Update</string>
+    <string name="saveButton">Save</string>
+
+</resources>
