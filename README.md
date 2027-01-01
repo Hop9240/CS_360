@@ -56,3 +56,26 @@ and the app uses a separate database row ID to edit or delete
 the right record. The list reloads from SQLite when the user
 returns from the Add/Update form, so the screen reflects
 what was saved.
+
+
+## Browse the implementation
+
+- [MainActivity.java](app/src/main/java/com/example/invnetoryapp/MainActivity.java): account creation and login.
+- [InventoryDatabase.java](app/src/main/java/com/example/invnetoryapp/InventoryDatabase.java): SQLite schema and queries.
+- [InventoryControl.java](app/src/main/java/com/example/invnetoryapp/InventoryControl.java): list, selection, deletion, and SMS permission.
+- [UpdateAndEdit.java](app/src/main/java/com/example/invnetoryapp/UpdateAndEdit.java): Add/Edit form and low-stock SMS attempt.
+- [InventoryService.java](app/src/main/java/com/example/invnetoryapp/InventoryService.java): model and list service.
+- [PasswordHelper.java](app/src/main/java/com/example/invnetoryapp/PasswordHelper.java): password hashing and comparison.
+- [Layout XML](app/src/main/res/layout): screens and inventory rows.
+
+## Open the project
+
+1. Download through **Code > Download ZIP** and extract, or clone the repository.
+2. Open the repository folder in Android Studio; it contains `settings.gradle.kts` and `app`.
+3. Sync the original Gradle configuration and install the SDK requested by `app/build.gradle`. Configure your own local SDK path.
+4. Run on a compatible emulator or test device. The original project declares minimum API 34 and compile/target API 37; build tool versions were preserved.
+5. Create an account, sign in, and try adding, selecting/editing, and deleting inventory.
+
+The SMS destination `5556` is an emulator test value. This is a coursework demonstration.
+
+`CS360ProjectThree.zip` is the corrected, cleaned download. Build folders, IDE settings, and machine-specific `local.properties` are excluded. Java and layout XML were preserved. An Android build has not been revalidated during this organization update.

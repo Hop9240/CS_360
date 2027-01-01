@@ -1,0 +1,11 @@
+# Android/Gradle generated files and local settings
+.gradle/
+.idea/
+**/build/
+local.properties
+*.iml
+*.apk
+*.aab
+.cxx/
+.externalNativeBuild/
+.DS_Store
